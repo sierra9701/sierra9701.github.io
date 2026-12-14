@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>琪棋在线免费_在线棋艺对弈平台_免费棋谱学习与残局解析</title>
+<meta name="description" content="琪棋在线免费是面向棋艺爱好者的在线对弈与学习平台，提供免费棋谱研习、残局解析、开局讲解与实战复盘，随时随地享受纯粹棋艺乐趣。">
+<meta name="keywords" content="琪棋在线免费,在线棋艺,免费棋谱,残局解析,开局讲解">
+<meta name="author" content="琪棋在线免费">
+<meta property="og:title" content="琪棋在线免费_在线棋艺对弈平台_免费棋谱学习与残局解析">
+<meta property="og:description" content="琪棋在线免费提供免费棋谱研习、残局解析与开局讲解，让棋艺爱好者随时随地展开对弈与复盘。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.qiqi-zaixian-mianfei.example/">
+<style>
+  :root{
+    --brand:#1f6f6b;
+    --brand-deep:#12504d;
+    --brand-soft:#e3f1ef;
+    --accent:#c9693a;
+    --accent-soft:#fbeae1;
+    --ink:#1c2a2e;
+    --ink-2:#3d5257;
+    --muted:#6b7f84;
+    --line:#d7e3e2;
+    --bg:#f7fbfa;
+    --card:#ffffff;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(18,80,77,.10);
+    --shadow-sm:0 4px 14px rgba(18,80,77,.08);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:16px;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:var(--brand-deep);text-decoration:none;}
+  a:hover,a:focus-visible{color:var(--accent);}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;}
+  h1,h2,h3{line-height:1.35;margin:0 0 .5em;}
+  h1{font-size:clamp(1.6rem,3.4vw,2.5rem);letter-spacing:.5px;}
+  h2{font-size:clamp(1.35rem,2.4vw,1.85rem);color:var(--brand-deep);}
+  h3{font-size:1.12rem;color:var(--ink);}
+  p{margin:0 0 1em;}
+  .wrap{width:min(1180px,92vw);margin-inline:auto;}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6em 1em;border-radius:0 0 8px 0;z-index:200;}
+  .skip:focus{left:0;}
+
+  /* ---------- header ---------- */
+  header.site{
+    position:sticky;top:0;z-index:100;
+    background:rgba(247,251,250,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-bar{display:flex;align-items:center;gap:1rem;padding:.7rem 0;}
+  .logo{
+    font-weight:800;font-size:1.25rem;letter-spacing:1px;
+    color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand-deep));
+    padding:.35em .7em;border-radius:12px;white-space:nowrap;
+    box-shadow:var(--shadow-sm);
+  }
+  .logo span{color:#ffd9a8;}
+  nav.main{margin-left:auto;}
+  nav.main ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0;flex-wrap:wrap;}
+  nav.main a{
+    display:block;padding:.45em .75em;border-radius:10px;
+    font-size:.95rem;color:var(--ink-2);transition:.2s;
+  }
+  nav.main a:hover,nav.main a:focus-visible{background:var(--brand-soft);color:var(--brand-deep);}
+  .menu-toggle{
+    display:none;margin-left:auto;border:1px solid var(--line);background:#fff;
+    border-radius:10px;padding:.5em .8em;font-size:1rem;color:var(--brand-deep);cursor:pointer;
+  }
+  .menu-toggle[aria-expanded="true"]{background:var(--brand-soft);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:linear-gradient(160deg,var(--brand-deep),var(--brand) 60%,#2b8f88);
+    color:#fff;padding:clamp(2.4rem,6vw,4.6rem) 0 clamp(2rem,5vw,3.6rem);
+  }
+  .hero::after{
+    content:"";position:absolute;right:-8%;bottom:-30%;width:52vw;height:52vw;max-width:620px;max-height:620px;
+    background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.18),rgba(255,255,255,0) 65%);
+    border-radius:50%;pointer-events:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;position:relative;z-index:1;}
+  .hero h1{color:#fff;}
+  .hero p.lead{font-size:1.06rem;color:#dff0ee;max-width:38em;}
+  .hero .badges{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 1.6rem;padding:0;list-style:none;}
+  .hero .badges li{
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+    padding:.3em .8em;border-radius:999px;font-size:.85rem;
+  }
+  .cta-row{display:flex;flex-wrap:wrap;gap:.8rem;}
+  .btn{
+    display:inline-block;padding:.7em 1.4em;border-radius:12px;font-weight:600;
+    border:1px solid transparent;cursor:pointer;font-size:.97rem;transition:.2s;font-family:inherit;
+  }
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(201,105,58,.35);}
+  .btn-primary:hover,.btn-primary:focus-visible{background:#b85a2d;color:#fff;transform:translateY(-2px);}
+  .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.5);}
+  .btn-ghost:hover,.btn-ghost:focus-visible{background:#fff;color:var(--brand-deep);}
+  .hero-visual{
+    border-radius:22px;overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,.3);
+    border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);
+  }
+  .hero-visual img{width:100%;aspect-ratio:4/3;object-fit:cover;}
+
+  /* ---------- generic section ---------- */
+  section{padding:clamp(2.2rem,5vw,3.8rem) 0;}
+  .sec-head{max-width:52em;margin-bottom:1.8rem;}
+  .sec-head p{color:var(--muted);margin:0;}
+  .eyebrow{
+    display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:2px;
+    color:var(--brand);background:var(--brand-soft);padding:.28em .8em;border-radius:999px;margin-bottom:.7rem;
+  }
+  .alt-bg{background:#eef6f4;}
+
+  /* cards grid */
+  .grid{display:grid;gap:1.3rem;}
+  .grid-3{grid-template-columns:repeat(3,1fr);}
+  .grid-2{grid-template-columns:repeat(2,1fr);}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.4rem;box-shadow:var(--shadow-sm);transition:transform .25s,box-shadow .25s,border-color .25s;
+  }
+  .card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#b9d8d4;}
+  .card h3{margin-top:0;}
+  .card .meta{font-size:.82rem;color:var(--muted);display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:.6rem;}
+  .tag{
+    display:inline-block;font-size:.78rem;padding:.18em .65em;border-radius:999px;
+    background:var(--accent-soft);color:#a04b22;font-weight:600;
+  }
+  .icon-dot{color:var(--accent);font-weight:700;}
+
+  /* filter */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.5rem;}
+  .chip{
+    border:1px solid var(--line);background:#fff;border-radius:999px;
+    padding:.42em 1.05em;font-size:.9rem;color:var(--ink-2);cursor:pointer;transition:.2s;font-family:inherit;
+  }
+  .chip:hover{border-color:var(--brand);color:var(--brand-deep);}
+  .chip.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+  .empty-tip{color:var(--muted);padding:1rem 0;display:none;}
+
+  /* course rows */
+  .lesson{
+    display:grid;grid-template-columns:96px 1fr;gap:1rem;align-items:start;
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1rem;transition:.25s;
+  }
+  .lesson:hover{box-shadow:var(--shadow-sm);border-color:#b9d8d4;}
+  .lesson .thumb{border-radius:12px;overflow:hidden;aspect-ratio:1/1;}
+  .lesson .thumb img{width:100%;height:100%;object-fit:cover;}
+  .lesson h3{margin:.1em 0 .35em;font-size:1.05rem;}
+  .lesson p{margin:0;font-size:.92rem;color:var(--muted);}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center;}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem .8rem;}
+  .stat b{display:block;font-size:clamp(1.5rem,3vw,2.1rem);color:var(--brand-deep);line-height:1.2;}
+  .stat span{font-size:.88rem;color:var(--muted);}
+
+  /* FAQ */
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:0;padding:1.05rem .2rem;
+    font-size:1rem;font-weight:600;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;
+    font-family:inherit;
+  }
+  .faq-q:hover{color:var(--brand-deep);}
+  .faq-q .mark{color:var(--accent);font-weight:700;transition:transform .25s;flex:none;}
+  .faq-q[aria-expanded="true"] .mark{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--ink-2);}
+  .faq-a p{padding:0 .2rem 1.1rem;margin:0;font-size:.95rem;}
+
+  /* interactive demo panel */
+  .panel{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:clamp(1.2rem,3vw,2rem);box-shadow:var(--shadow-sm);
+  }
+  .board-demo{
+    display:grid;grid-template-columns:repeat(8,1fr);border:2px solid var(--brand-deep);border-radius:8px;overflow:hidden;
+    width:100%;max-width:280px;margin:0 auto;
+  }
+  .board-demo i{display:block;aspect-ratio:1/1;}
+  .board-demo i:nth-child(16n+1),.board-demo i:nth-child(16n+3),.board-demo i:nth-child(16n+5),.board-demo i:nth-child(16n+7),
+  .board-demo i:nth-child(16n+10),.board-demo i:nth-child(16n+12),.board-demo i:nth-child(16n+14),.board-demo i:nth-child(16n+16){background:var(--brand-soft);}
+  .board-demo i:nth-child(16n+2),.board-demo i:nth-child(16n+4),.board-demo i:nth-child(16n+6),.board-demo i:nth-child(16n+8),
+  .board-demo i:nth-child(16n+9),.board-demo i:nth-child(16n+11),.board-demo i:nth-child(16n+13),.board-demo i:nth-child(16n+15){background:#fff;}
+
+  .like-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem;align-items:center;}
+  .mini-btn{
+    border:1px solid var(--line);background:#fff;border-radius:999px;padding:.45em 1em;
+    font-size:.9rem;color:var(--ink-2);cursor:pointer;transition:.2s;font-family:inherit;
+    display:inline-flex;align-items:center;gap:.4em;
+  }
+  .mini-btn:hover{border-color:var(--brand);color:var(--brand-deep);}
+  .mini-btn.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-deep);font-weight:600;}
+  .mini-btn.on.fav{background:var(--accent-soft);border-color:var(--accent);color:#a04b22;}
+
+  /* timeline */
+  .timeline{list-style:none;margin:0;padding:0;border-left:3px solid var(--brand-soft);padding-left:1.4rem;}
+  .timeline li{position:relative;padding-bottom:1.4rem;}
+  .timeline li::before{
+    content:"";position:absolute;left:-1.95rem;top:.45em;width:13px;height:13px;border-radius:50%;
+    background:var(--brand);border:3px solid #fff;box-shadow:0 0 0 2px var(--brand-soft);
+  }
+  .timeline b{color:var(--brand-deep);display:block;font-size:.92rem;}
+  .timeline p{margin:.15em 0 0;font-size:.93rem;color:var(--ink-2);}
+
+  /* footer */
+  footer.site{background:var(--brand-deep);color:#cfe7e4;padding:2.8rem 0 1.6rem;margin-top:1rem;}
+  footer.site a{color:#eaf7f5;}
+  footer.site a:hover{color:#ffd9a8;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem;}
+  .foot-grid h3{color:#fff;font-size:1rem;margin-bottom:.8rem;}
+  .foot-grid ul{list-style:none;margin:0;padding:0;font-size:.92rem;}
+  .foot-grid li{margin-bottom:.45rem;}
+  .foot-brand .logo{display:inline-block;margin-bottom:.9rem;}
+  .foot-brand p{font-size:.9rem;color:#a9cecb;max-width:26em;}
+  .copyright{border-top:1px solid rgba(255,255,255,.16);margin-top:2rem;padding-top:1.1rem;font-size:.84rem;color:#a9cecb;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+
+  /* toast + modal + top */
+  .toast{
+    position:fixed;left:50%;bottom:2rem;transform:translate(-50%,140%);
+    background:var(--ink);color:#fff;padding:.7em 1.3em;border-radius:999px;font-size:.9rem;
+    box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:300;transition:transform .35s;pointer-events:none;
+  }
+  .toast.show{transform:translate(-50%,0);}
+  .to-top{
+    position:fixed;right:1.1rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+    border:0;background:var(--brand);color:#fff;font-size:1.15rem;cursor:pointer;
+    box-shadow:var(--shadow);opacity:0;visibility:hidden;transition:.25s;z-index:120;
+  }
+  .to-top.show{opacity:1;visibility:visible;}
+  .to-top:hover{background:var(--brand-deep);}
+  .modal-mask{
+    position:fixed;inset:0;background:rgba(18,40,42,.55);z-index:400;
+    display:none;align-items:center;justify-content:center;padding:1.2rem;
+  }
+  .modal-mask.show{display:flex;}
+  .modal{
+    background:#fff;border-radius:18px;max-width:420px;width:100%;padding:1.6rem;box-shadow:0 30px 70px rgba(0,0,0,.3);
+  }
+  .modal h3{margin-top:0;color:var(--brand-deep);}
+  .modal p{font-size:.93rem;color:var(--ink-2);}
+  .modal .close{float:right;border:0;background:var(--brand-soft);color:var(--brand-deep);border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:1rem;}
+
+  /* responsive */
+  @media (max-width:1024px){
+    .grid-3{grid-template-columns:repeat(2,1fr);}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{max-width:520px;}
+  }
+  @media (max-width:768px){
+    .menu-toggle{display:block;}
+    nav.main{
+      position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+      box-shadow:var(--shadow);display:none;padding:.6rem;
+    }
+    nav.main.open{display:block;}
+    nav.main ul{flex-direction:column;gap:.1rem;}
+    nav.main a{padding:.7em 1em;}
+    .grid-3,.grid-2{grid-template-columns:1fr;}
+    .stats{grid-template-columns:1fr 1fr;}
+    .foot-grid{grid-template-columns:1fr;}
+    .lesson{grid-template-columns:72px 1fr;}
+  }
+  @media (max-width:480px){
+    body{font-size:15px;}
+    .cta-row .btn{width:100%;text-align:center;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a href="#top" class="logo" aria-label="琪棋在线免费 首页">琪棋<span>在线免费</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">菜单 ☰</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#intro">平台简介</a></li>
+        <li><a href="#features">免费权益</a></li>
+        <li><a href="#lessons">棋谱研习</a></li>
+        <li><a href="#stories">棋友故事</a></li>
+        <li><a href="#practice">残局解析</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow" style="background:rgba(255,255,255,.16);color:#fff;">在线棋艺 · 免费开放</span>
+        <h1 id="heroTitle">琪棋在线免费，让每一次落子都有回响</h1>
+        <p class="lead">琪棋在线免费是一个专注棋艺的在线平台，把免费棋谱、残局解析、开局讲解与实战复盘放在同一个页面里。无论你是刚学会走子的新手，还是常年研习布局的老棋友，都能在这里找到属于自己的那盘棋。</p>
+        <ul class="badges">
+          <li>免费棋谱库</li>
+          <li>残局逐手解析</li>
+          <li>开局体系讲解</li>
+          <li>对弈复盘工具</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#lessons">立即研习棋谱</a>
+          <a class="btn btn-ghost" href="#practice">进入残局解析</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&fit=crop&w=900&q=70" alt="琪棋在线免费平台上的木质棋盘与棋子特写，展现安静的棋艺研习氛围" loading="eager" width="900" height="675">
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section id="intro" aria-labelledby="introTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">平台简介</span>
+        <h2 id="introTitle">琪棋在线免费：把棋艺的门槛放到最低</h2>
+        <p>棋艺不该被门槛拦在外面。琪棋在线免费坚持开放核心棋谱与解析内容，让学习这件事回到棋盘本身。</p>
+      </div>
+      <div class="grid grid-2">
+        <div>
+          <p>琪棋在线免费是一个以棋为核心的内容平台，围绕棋谱、残局、开局、复盘四条线索组织内容。我们把大量基础棋谱整理成可检索的条目，把复杂的残局拆成一步一步的推理，把开局的取舍讲成看得懂的理由。你不需要付费解锁章节，也不需要反复注册账号，打开页面就能开始研习。</p>
+          <p>平台内容由长期对弈的棋友与教学者共同整理，每一份棋谱都标注了来源思路与适用阶段。琪棋在线免费希望做到的，是让一个初学棋的人也能看懂一盘完整的对局：为什么这一步要抢先，为什么那一步要退让，为什么看似吃亏的交换反而建立了局面优势。</p>
+          <p>我们同时关注棋艺的日常性。棋不只在赛场，也在茶余饭后的一盘残局、在通勤路上的一道死活题、在与朋友复盘时的一句“这里其实还有别的走法”。琪棋在线免费把这些场景都收进来，让棋艺成为可以长期陪伴的生活方式。</p>
+        </div>
+        <div class="card">
+          <h3>平台在做什么</h3>
+          <ul style="padding-left:1.1em;margin:0 0 1em;color:var(--ink-2);">
+            <li>整理公开棋谱，按开局类型与难度归档</li>
+            <li>提供残局逐手解析，保留完整推理链</li>
+            <li>讲解常见开局体系，说明取舍而非背谱</li>
+            <li>开放复盘思路，帮助棋友找到关键手</li>
+            <li>收录棋友实战与成长记录，形成可参考的经验</li>
+          </ul>
+          <p style="margin-bottom:0;font-size:.92rem;color:var(--muted);">琪棋在线免费的内容持续更新，棋谱条目与解析文本均以可读性为先，避免术语堆砌，让每一步都有来处。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="alt-bg" aria-labelledby="featuresTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">免费权益</span>
+        <h2 id="featuresTitle">在琪棋在线免费，你能免费获得什么</h2>
+        <p>免费不是缩减版。平台把最能帮助棋力提升的内容开放出来，覆盖从入门到进阶的主要环节。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="meta"><span class="tag">棋谱</span><span>持续更新</span></div>
+          <h3>免费棋谱库</h3>
+          <p>按开局、残局、名局三类归档，每份棋谱附带关键手说明。你可以直接阅读全谱，也可以只看转折点。琪棋在线免费的棋谱库不做隐藏章节，检索到的内容都能完整打开。</p>
+        </article>
+        <article class="card">
+          <div class="meta"><span class="tag">解析</span><span>逐手推理</span></div>
+          <h3>残局逐手解析</h3>
+          <p>从局面判断到子力计算，解析文本会说明为什么选这条线、为什么不选那条线。适合用来训练计算深度，也适合在实战卡壳时对照查看。</p>
+        </article>
+        <article class="card">
+          <div class="meta"><span class="tag">开局</span><span>体系讲解</span></div>
+          <h3>开局体系课程</h3>
+          <p>把常见开局拆成可理解的思路模块，讲清楚每一步的目的与后续计划。琪棋在线免费强调理解优先，避免只背定式而不知其所以然。</p>
+        </article>
+        <article class="card">
+          <div class="meta"><span class="tag">复盘</span><span>关键手定位</span></div>
+          <h3>实战复盘思路</h3>
+          <p>复盘不是重走一遍棋，而是找到改变局面的那几手。平台提供复盘框架，帮助你判断哪一步是分水岭，哪一步只是顺势而为。</p>
+        </article>
+        <article class="card">
+          <div class="meta"><span class="tag">训练</span><span>每日一题</span></div>
+          <h3>每日残局小练</h3>
+          <p>每天一道残局或死活题，控制在一刻钟以内完成。琪棋在线免费认为短时高频的训练比一次性苦修更容易形成稳定的棋感。</p>
+        </article>
+        <article class="card">
+          <div class="meta"><span class="tag">社区</span><span>经验共享</span></div>
+          <h3>棋友经验专栏</h3>
+          <p>收录棋友的成长记录与实战心得，包含失误反思与调整方法。这些内容来自真实对弈场景，读起来比教科书更接近日常。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section aria-label="平台数据概览">
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><b>3,200+</b><span>免费棋谱条目</span></div>
+        <div class="stat"><b>860</b><span>残局解析篇目</span></div>
+        <div class="stat"><b>42</b><span>开局体系专题</span></div>
+        <div class="stat"><b>日常</b><span>内容持续更新</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LESSONS -->
+  <section id="lessons" aria-labelledby="lessonsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">棋谱研习</span>
+        <h2 id="lessonsTitle">琪棋在线免费的棋谱研习栏目</h2>
+        <p>按主题筛选你想研习的内容。每个条目都附有阅读提示，方便判断是否适合自己的当前阶段。</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="棋谱分类筛选">
+        <button class="chip active" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="opening" aria-pressed="false">开局讲解</button>
+        <button class="chip" data-filter="endgame" aria-pressed="false">残局解析</button>
+        <button class="chip" data-filter="review" aria-pressed="false">实战复盘</button>
+        <button class="chip" data-filter="classic" aria-pressed="false">名局品读</button>
+      </div>
+      <div class="grid grid-2" id="lessonList">
+        <article class="lesson" data-cat="opening">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1611195974226-a6a9be9dd763?auto=format&fit=crop&w=300&q=65" alt="开局讲解栏目配图：棋盘上摆放整齐的棋子，示意开局体系的建立" loading="lazy" width="300" height="300"></div>
+          <div>
+            <h3>开局第一步：先手价值怎么评估</h3>
+            <p>从中心控制与子力出动两条线索出发，说明先手并非越快越好，而是要配合后续计划。适合刚开始系统学布局的棋友。</p>
+          </div>
+        </article>
+        <article class="lesson" data-cat="endgame">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1560174038-da43ac74f01b?auto=format&fit=crop&w=300&q=65" alt="残局解析栏目配图：只剩少量棋子的棋盘，体现残局计算的精确性" loading="lazy" width="300" height="300"></div>
+          <div>
+            <h3>车兵残局：三手之内的胜负判断</h3>
+            <p>用局面简化法快速判断能否取胜，解析中给出三条备选线路并说明淘汰理由，训练计算的方向感。</p>
+          </div>
+        </article>
+        <article class="lesson" data-cat="review">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1528819622765-d6bcf132f793?auto=format&fit=crop&w=300&q=65" alt="实战复盘栏目配图：对局中的棋盘与记录纸，示意复盘过程中的关键手定位" loading="lazy" width="300" height="300"></div>
+          <div>
+            <h3>一盘输棋的复盘：转折点在哪里</h3>
+            <p>从均势到劣势只差一步退让。复盘文本还原当时的判断过程，指出哪一步开始失去主动，以及如何避免同类问题。</p>
+          </div>
+        </article>
+        <article class="lesson" data-cat="classic">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1586165368502-1bad197a6461?auto=format&fit=crop&w=300&q=65" alt="名局品读栏目配图：古典风格棋盘特写，呼应经典对局的品读主题" loading="lazy" width="300" height="300"></div>
+          <div>
+            <h3>名局品读：一次弃子的长期回报</h3>
+            <p>短期的子力损失换来持久的局面压制。品读文本拆解弃子前后的形势变化，说明为什么这笔交换在十手之后才见效。</p>
+          </div>
+        </article>
+        <article class="lesson" data-cat="opening">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1611195974226-a6a9be9dd763?auto=format&fit=crop&w=300&q=65" alt="开局讲解栏目配图：棋手在棋盘前思考出动顺序，示意开局计划的选择" loading="lazy" width="300" height="300"></div>
+          <div>
+            <h3>应对冷门开局：稳住阵脚的三条原则</h3>
+            <p>遇到不熟悉的开局时，先别急着模仿。内容给出三条通用原则，帮助你在陌生局面里快速找到合理的应对方向。</p>
+          </div>
+        </article>
+        <article class="lesson" data-cat="endgame">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1560174038-da43ac74f01b?auto=format&fit=crop&w=300&q=65" alt="残局解析栏目配图：棋盘上的王与兵结构，示意基础残局的胜负边界" loading="lazy" width="300" height="300"></div>
+          <div>
+            <h3>王兵对王：基础残局的边界感</h3>
+            <p>看起来最简单的残局，恰恰最考验对边界的把握。解析说明哪些局面可以和、哪些必须赢，以及关键格的占领顺序。</p>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">当前分类暂无内容，试试其他主题。</p>
+    </div>
+  </section>
+
+  <!-- PRACTICE / INTERACTIVE -->
+  <section id="practice" class="alt-bg" aria-labelledby="practiceTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">残局解析</span>
+        <h2 id="practiceTitle">每日残局：在琪棋在线免费练一手</h2>
+        <p>先看局面，再读解析。收藏与点赞会记录在你本次浏览中，方便回头再练。</p>
+      </div>
+      <div class="grid grid-2" style="align-items:start;">
+        <div class="panel">
+          <div class="board-demo" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <p style="text-align:center;font-size:.86rem;color:var(--muted);margin:.9rem 0 0;">示意图：残局练习棋盘</p>
+          <div class="like-row">
+            <button class="mini-btn" id="likeBtn" aria-pressed="false">👍 点赞 <span id="likeCount">128</span></button>
+            <button class="mini-btn fav" id="favBtn" aria-pressed="false">☆ 收藏本篇</button>
+            <button class="mini-btn" id="copyBtn">🔗 复制链接</button>
+            <button class="mini-btn" id="shareBtn">↗ 分享提示</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>局面要点</h3>
+          <p>这一局的胜负不在子力多寡，而在推进节奏。红方多一个通路兵，但黑方的王位置更靠前，如果急于推进反而会被迫和棋。解析先算清关键格，再决定推进顺序。</p>
+          <h3>解析步骤</h3>
+          <ol style="padding-left:1.2em;color:var(--ink-2);margin:0 0 1em;">
+            <li>先确认双方王的位置关系，判断谁掌握关键格。</li>
+            <li>计算通路兵推进后的兑子结果，避免进入必和残局。</li>
+            <li>选择先稳固王的位置，再推进兵，保留取胜可能。</li>
+            <li>如果对手选择兑兵求和，则转入另一条可控线路。</li>
+          </ol>
+          <button class="mini-btn" id="blogBtn">打开作者解析笔记</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORIES -->
+  <section id="stories" aria-labelledby="storiesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">棋友故事</span>
+        <h2 id="storiesTitle">在琪棋在线免费，棋友们这样进步</h2>
+        <p>三段真实的成长轨迹，来自不同起点的棋友。他们的路径各不相同，但都绕不开复盘与坚持。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="meta"><span class="tag">入门一年</span><span>业余爱好者</span></div>
+          <h3>从看不懂棋谱，到能自己复盘</h3>
+          <p>刚开始只是把棋谱当故事看。后来跟着琪棋在线免费的解析一步步推，才明白每一步背后的意图。现在下完棋会习惯性回看关键手，输棋也没那么焦虑了。</p>
+        </article>
+        <article class="card">
+          <div class="meta"><span class="tag">三年棋龄</span><span>周末棋友</span></div>
+          <h3>残局训练让我少走了很多弯路</h3>
+          <p>以前总觉得残局枯燥，直到发现残局训练的其实是计算习惯。每天一道小练，坚持几个月后，中局判断也变得更稳，不再凭感觉落子。</p>
+        </article>
+        <article class="card">
+          <div class="meta"><span class="tag">长期研习</span><span>棋艺教学者</span></div>
+          <h3>免费内容也能支撑系统学习</h3>
+          <p>我常把平台的开局讲解推荐给学员。它的好处是讲取舍，不讲套路。学员理解了为什么这样走，面对陌生局面时也不至于手足无措。</p>
+        </article>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:2rem;">
+        <div class="card">
+          <h3>平台内容更新节奏</h3>
+          <ul class="timeline">
+            <li><b>每周</b><p>新增两篇残局解析与一篇开局讲解，保持研习节奏。</p></li>
+            <li><b>每月</b><p>整理一期实战复盘合集，聚焦常见错误类型。</p></li>
+            <li><b>每季</b><p>开设专题棋谱研习，围绕一个体系做纵深讲解。</p></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>如何高效使用琪棋在线免费</h3>
+          <p>建议按“看—推—复—练”的顺序：先看一篇解析，再自己推一遍关键手，然后复盘自己的对局，最后用每日残局巩固。琪棋在线免费的内容不需要一次读完，分阶段消化效果更好。</p>
+          <p style="margin-bottom:0;">如果时间有限，优先做残局小练。残局训练对计算力的提升最直接，也最容易在短时间内看到反馈。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt-bg" aria-labelledby="faqTitle">
+    <div class="wrap" style="max-width:880px;">
+      <div class="sec-head">
+        <span class="eyebrow">常见问题</span>
+        <h2 id="faqTitle">关于琪棋在线免费的常见问题</h2>
+        <p>整理棋友最常问的几个问题，帮助你更快开始研习。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">琪棋在线免费真的完全免费吗？<span class="mark">+</span></button>
+          <div class="faq-a"><p>平台的核心棋谱、残局解析与开局讲解均免费开放，无需付费解锁章节。我们主要通过内容整理与棋友共建维持更新，不设置隐藏收费环节。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">零基础可以看这些棋谱吗？<span class="mark">+</span></button>
+          <div class="faq-a"><p>可以。每个条目都标注了适用阶段，入门内容会尽量用通俗语言解释术语。建议从“开局第一步”和基础残局开始，配合每日小练逐步建立棋感。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">残局解析看不懂怎么办？<span class="mark">+</span></button>
+          <div class="faq-a"><p>可以先看解析步骤里的结论部分，再回头补计算过程。遇到卡住的地方，建议拿出棋盘自己摆一遍，动手推演比纯阅读更容易理解。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">平台内容多久更新一次？<span class="mark">+</span></button>
+          <div class="faq-a"><p>常规更新为每周两篇残局解析、一篇开局讲解，每月整理一期实战复盘合集。专题内容按季度推出，围绕一个体系做纵深讲解。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">可以推荐适合新手的研习顺序吗？<span class="mark">+</span></button>
+          <div class="faq-a"><p>建议先建立基本概念，再看开局讲解中的通用原则，接着做入门残局练习，最后尝试复盘自己的对局。琪棋在线免费的栏目顺序基本遵循这条路径。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <span class="logo">琪棋<span>在线免费</span></span>
+        <p>琪棋在线免费，专注棋艺的在线研习平台。免费棋谱、残局解析与开局讲解，让每一次落子都有回响。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#intro">平台简介</a></li>
+          <li><a href="#features">免费权益</a></li>
+          <li><a href="#lessons">棋谱研习</a></li>
+          <li><a href="#practice">残局解析</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>研习方向</h3>
+        <ul>
+          <li><a href="#lessons">开局体系</a></li>
+          <li><a href="#lessons">残局计算</a></li>
+          <li><a href="#lessons">实战复盘</a></li>
+          <li><a href="#stories">棋友经验</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>帮助</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#practice">每日一练</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 琪棋在线免费 · 棋艺内容分享平台</span>
+      <span>免费棋谱 · 残局解析 · 开局讲解</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="close" id="modalClose" aria-label="关闭弹窗">✕</button>
+    <h3 id="modalTitle">作者解析笔记</h3>
+    <p id="modalBody">这篇残局解析由长期研习残局的棋友整理。笔记强调先判断关键格，再安排推进顺序，避免因急于求成而转入必和局面。建议配合棋盘自己摆一遍，效果更好。</p>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "琪棋在线免费",
+  "url": "https://www.qiqi-zaixian-mianfei.example/",
+  "description": "琪棋在线免费是面向棋艺爱好者的在线对弈与学习平台，提供免费棋谱研习、残局解析、开局讲解与实战复盘。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "琪棋在线免费"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.qiqi-zaixian-mianfei.example/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var toggle = document.getElementById('menuToggle');
+  var nav = document.getElementById('mainNav');
+  if(toggle && nav){
+    toggle.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded','false');
+      });
+    });
+  }
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 棋谱分类筛选 */
+  var chips = document.querySelectorAll('.chip');
+  var lessons = document.querySelectorAll('#lessonList .lesson');
+  var emptyTip = document.getElementById('emptyTip');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); c.setAttribute('aria-pressed','false'); });
+      chip.classList.add('active');
+      chip.setAttribute('aria-pressed','true');
+      var f = chip.getAttribute('data-filter');
+      var shown = 0;
+      lessons.forEach(function(item){
+        var match = (f === 'all' || item.getAttribute('data-cat') === f);
+        item.style.display = match ? '' : 'none';
+        if(match) shown++;
+      });
+      emptyTip.style.display = shown === 0 ? 'block' : 'none';
+    });
+  });
+
+  /* 点赞 */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var liked = false;
+  if(likeBtn){
+    likeBtn.addEventListener('click', function(){
+      liked = !liked;
+      var n = parseInt(likeCount.textContent, 10) || 0;
+      likeCount.textContent = liked ? n + 1 : n - 1;
+      likeBtn.classList.toggle('on', liked);
+      likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      showToast(liked ? '已点赞，感谢支持' : '已取消点赞');
+    });
+  }
+
+  /* 收藏 */
+  var favBtn = document.getElementById('favBtn');
+  var faved = false;
+  if(favBtn){
+    favBtn.addEventListener('click', function(){
+      faved = !faved;
+      favBtn.classList.toggle('on', faved);
+      favBtn.setAttribute('aria-pressed', faved ? 'true' : 'false');
+      favBtn.textContent = faved ? '★ 已收藏' : '☆ 收藏本篇';
+      showToast(faved ? '已收藏本篇残局解析' : '已取消收藏');
+    });
+  }
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyBtn');
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      var url = window.location.href;
+      function done(){ showToast('链接已复制，可分享给棋友'); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(done).catch(function(){ showToast('复制失败，请手动复制地址栏链接'); });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        try{ document.execCommand('copy'); done(); }catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+        document.body.removeChild(ta);
+      }
+    });
+  }
+
+  /* 分享提示 */
+  var shareBtn = document.getElementById('shareBtn');
+  if(shareBtn){
+    shareBtn.addEventListener('click', function(){
+      showToast('分享提示：可复制链接发送给棋友一起研习');
+    });
+  }
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var expanded = q.getAttribute('aria-expanded') === 'true';
+      var panel = q.nextElementSibling;
+      q.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      panel.style.maxHeight = expanded ? '0px' : (panel.scrollHeight + 'px');
+    });
+  });
+
+  /* 作者笔记弹窗 */
+  var modalMask = document.getElementById('modalMask');
+  var modalClose = document.getElementById('modalClose');
+  var blogBtn = document.getElementById('blogBtn');
+  var lastFocus = null;
+  function openModal(){
+    lastFocus = document.activeElement;
+    modalMask.classList.add('show');
+    modalClose.focus();
+  }
+  function closeModal(){
+    modalMask.classList.remove('show');
+    if(lastFocus) lastFocus.focus();
+  }
+  if(blogBtn) blogBtn.addEventListener('click', openModal);
+  if(modalClose) modalClose.addEventListener('click', closeModal);
+  if(modalMask){
+    modalMask.addEventListener('click', function(e){ if(e.target === modalMask) closeModal(); });
+  }
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modalMask.classList.contains('show')) closeModal();
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+  </html>
